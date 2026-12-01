@@ -8,7 +8,7 @@ def sq(i,out,box=(60,190,940,950)):
     im=trim(S[i]); x0,y0,x1,y1=box; im.thumbnail((x1-x0,y1-y0),Image.LANCZOS)
     c=Image.new('RGB',(1000,1000),'white'); c.paste(im,(x0+(x1-x0-im.width)//2,y0+(y1-y0-im.height)//2)); c.paste(LOGO,(660,28),LOGO); c.save('img/'+out,quality=92)
 def life(i,out,sqr=True):  # 화보: 위쪽 NO.코드 잘라냄
-    im=Image.open(S[i]).convert('RGB'); w,h=im.size; im=im.crop((0,int(h*0.09),w,h))
+    im=Image.open(S[i]).convert('RGB'); w,h=im.size; im=im.crop((0,int(h*0.115),w,h))
     if sqr:
         w,h=im.size; s=min(w,h); im=im.crop(((w-s)//2,h-s,(w-s)//2+s,h)); im=im.resize((1000,1000),Image.LANCZOS)
     im.save('img/'+out,quality=92)
