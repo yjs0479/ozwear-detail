@@ -1,0 +1,5 @@
+exec(open('/home/claude/ozwear-detail/tools/r1202/mkimg_hdr.py').read())
+# UR8004 Urban Cashmere Shawl — small 00~06 Camel, 07~13 Light Grey, 14 두 색 (OMS 드롭박스 网站白底 12/03)
+sq(0,'o_camel.jpg'); sq(3,'xc_cape.jpg'); sq(1,'xc_halter.jpg'); sq(2,'xc_cardi.jpg'); sq(6,'xc_scarf.jpg'); sq(5,'xc_back.jpg')
+sq(7,'o_grey.jpg'); sq(10,'xg_cape.jpg'); sq(8,'xg_halter.jpg'); sq(9,'xg_cardi.jpg'); sq(13,'xg_scarf.jpg'); sq(12,'xg_back.jpg'); sq(14,'x_both.jpg')
+for i,n in [(0,'d_camel'),(7,'d_grey'),(14,'d_both'),(3,'d_cape'),(1,'d_halter'),(2,'d_cardi'),(6,'d_scarf'),(10,'d_cape_g'),(13,'d_scarf_g'),(5,'d_back')]: det(i,n+'.jpg')
