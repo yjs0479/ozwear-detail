@@ -14,11 +14,14 @@ def det(im,out,pad=0.05):
     w,h=im.size; e=int(max(w,h)*pad); c=Image.new('RGB',(w+2*e,h+2*e),'white'); c.paste(im,(e,e)); c.save(out,quality=92)
 def crop(t,fx0,fy0,fx1,fy1,out,z=2):
     w,h=t.size; c=t.crop((int(w*fx0),int(h*fy0),int(w*fx1),int(h*fy1))); c=c.resize((c.width*z,c.height*z),Image.LANCZOS); c.save(out,quality=92)
-CROPS={'DK248':{'d_fur':(0.0,0.0,0.75,0.55),'d_toe':(0.45,0.15,1.0,0.75),'d_sole':(0.0,0.55,1.0,1.0)},
+CROPS={'DK401':{'d_fur':(0.0,0.0,0.6,0.75),'d_lace':(0.35,0.0,0.8,0.65),'d_sole':(0.0,0.6,1.0,1.0)},
+       'DK399':{'d_fur':(0.0,0.0,0.7,0.5),'d_logo':(0.0,0.3,0.5,0.8),'d_sole':(0.0,0.6,1.0,1.0)},
+       'DK168':{'d_shaft':(0.05,0.0,0.75,0.6),'d_logo':(0.05,0.15,0.42,0.55),'d_sole':(0.0,0.6,1.0,1.0)},
+       'DK248':{'d_fur':(0.0,0.0,0.75,0.55),'d_toe':(0.45,0.15,1.0,0.75),'d_sole':(0.0,0.55,1.0,1.0)},
        'DK250':{'d_fur':(0.0,0.0,0.55,0.55),'d_strap':(0.12,0.05,0.6,0.85),'d_toe':(0.5,0.25,1.0,0.85)}}
 for code in sys.argv[1:]:
     W=f'/home/claude/w{code}/'; I=W+'img/'; src=Image.open(W+'src.png').convert('RGB')
-    sq(src,I+'o_chestnut.jpg'); sq(src,I+'x_plain.jpg',box=(60,120,940,900),logo=False)
+    col='black' if code=='DK168' else 'chestnut'; sq(src,I+f'o_{col}.jpg'); sq(src,I+'x_plain.jpg',box=(60,120,940,900),logo=False)
     t=trim(src); det(t,I+'d_pair.jpg')
     for k,b in CROPS[code].items(): crop(t,*b,I+k+'.jpg')
     print(code,t.size)
