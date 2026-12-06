@@ -16,3 +16,12 @@ if code=='EA7072':
     for i,c in [(13,'blue'),(10,'beige'),(16,'black')]: m.life(i,f'x_life_{c}.jpg',t=0.0,b=1.0)
     for i,n in [(1,'d_side'),(5,'d_top'),(6,'d_sole'),(48,'d_back'),(38,'d_pair'),(59,'d_side2')]: m.det(i,n+'.jpg')
 print('ok')
+if code=='EA7071':
+    for i,c in [(10,'white'),(2,'black')]: m.sq(i,f'o_{c}.jpg'); m.det(i,f'd_{c}.jpg')
+    for i,c in [(38,'white'),(23,'black')]: m.sq(i,f'x_pair_{c}.jpg')
+    m.sq(7,'x_all.jpg'); combo(m,[10,2],'d_all.jpg',dall=True)
+    m.sq(6,'x_sole.jpg'); m.sq(13,'x_top.jpg'); m.sq(40,'x_back.jpg'); m.sq(46,'x_box.jpg',logo=False)
+    for i,c in [(7,'all'),(0,'white'),(1,'black')]: m.life(i,f'x_life_{c}.jpg',t=0.08,b=0.94)
+    m.sq(35,'x_life_detail.jpg')
+    for i,n in [(9,'d_side'),(13,'d_top'),(14,'d_sole'),(40,'d_back'),(44,'d_pair'),(35,'d_side2')]: m.det(i,n+'.jpg')
+    print('ok7071')
