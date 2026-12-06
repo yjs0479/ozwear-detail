@@ -1,0 +1,10 @@
+import sys; sys.path.insert(0,'/home/claude/ozwear-detail/tools/r1206j'); from common import *
+m=M('EA7035')
+for i,c in [(28,'white'),(7,'caribou'),(0,'black')]: m.sq(i,f'o_{c}.jpg'); m.det(i,f'd_{c}.jpg')
+for i,c in [(92,'white'),(55,'caribou'),(42,'black')]: m.sq(i,f'x_pair_{c}.jpg')
+combo(m,[22,8,1],'x_all.jpg'); combo(m,[22,8,1],'d_all.jpg',dall=True)
+m.sq(6,'x_sole.jpg'); m.sq(26,'x_top.jpg'); m.sq(95,'x_back.jpg'); m.sq(62,'x_box.jpg',logo=False)
+for i,c in [(2,'all'),(5,'white'),(13,'black'),(18,'detail')]: m.life(i,f'x_life_{c}.jpg')
+m.sq(60,'x_life_caribou.jpg')
+for i,n in [(36,'d_side'),(37,'d_top'),(6,'d_sole'),(95,'d_back'),(60,'d_pair'),(40,'d_side2')]: m.det(i,n+'.jpg')
+print('ok')
