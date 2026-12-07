@@ -4,6 +4,8 @@ import build as B
 import gen_ozw as G
 B.MM[45]='300~305'; B.OPT[45]='300-305mm(EU45)'
 CODE=sys.argv[1]; W='/home/claude/w'+CODE; I=W+'/img/'; G.OUT=W+'/out'
+SZTXT=['<b>FREE 사이즈</b> 한 가지예요. 여성 발 <b>EU 35~40 (225~250mm)</b>에 맞아요.','스판 5%가 들어가 발에 맞게 늘어나요.','<b>1켤레</b> 구성이에요. 여러 색을 원하시면 색별로 담아 주세요.']
+SZPIN='📌 라벨 표기는 EU 35-40 이에요. 250mm보다 크면 꽉 낄 수 있어요.'
 if CODE=='EAA022':
   P=dict(code=CODE,en='FLEURA SOCK',title=['파스텔 코튼 덧신 양말','실리콘 뒤꿈치 미끄럼 방지','숨는 페이크삭스'],
    mat=['면 66.5% · 폴리에스터 28.5% · 스판 5%','뒤꿈치 실리콘 그립'],chips=['FREE (225~250mm)','5가지 컬러'],
@@ -21,14 +23,33 @@ if CODE=='EAA022':
    details=[[I+'x_life_all.jpg'],[I+'x_life_mint.jpg']],
    info=[('브랜드','EVERAU® (에버어그 · 호주)'),('모델','Fleura Sock (플루라 삭스)'),('브랜드 · 디자인','호주'),('제조국','중국 (OEM 생산)'),('소재','면 66.5% · 폴리에스터 28.5% · 스판덱스 5%'),('구성','양말 1켤레'),('색상','핑크 / 라이트블루 / 민트 / 크림 / 그레이'),('사이즈','FREE (EU 35~40 · 225~250mm)')],
    size=dict(opts=['x'],note=['x']), sz=None)
+if CODE=='EAA026':
+  P=dict(code=CODE,en='ROGUE SOCK',title=['남성 코튼 덧신 양말','실리콘 뒤꿈치 미끄럼 방지','신발 속에 숨는 페이크삭스'],
+   mat=['면 66.5% · 폴리에스터 28.5% · 스판 5%','뒤꿈치 실리콘 그립 3줄'],chips=['FREE (250~280mm)','네이비 · 다크그레이'],
+   tag_eb='COTTON · NO-SHOW SOCK',tag_h=['로퍼·스니커즈 속에 쏙','남성 코튼 덧신'],
+   tag_p=['부드러운 코튼 니트에','뒤꿈치 실리콘 3줄로 벗겨짐을 줄였어요.'],
+   hero=I+'d_all.jpg',
+   materials=[dict(pill='MATERIAL 01 · COTTON',h='부드러운 코튼 니트',p=['<b>면 66.5%</b>에 폴리에스터·<b>스판 5%</b>.','발에 착 감기고 땀을 잘 흡수해요.'],
+     cards=[('코튼 니트','부드럽고<br>통기성 좋게'),('실리콘 3줄','뒤꿈치<br>벗겨짐 방지'),('스판 5%','발에<br>착 감기게')],photos=[I+'d_knit.jpg',I+'d_toe.jpg']),
+    dict(pill='MATERIAL 02 · HEEL GRIP',h='뒤꿈치 실리콘 그립',p=['뒤꿈치 안쪽에 <b>실리콘 띠 3줄</b>이 있어','걸을 때 양말이 덜 벗겨져요.'],photos=[I+'d_grip.jpg']),
+    dict(pill='MATERIAL 03 · NO-SHOW',h='신발 속에 숨는 덧신',p=['발등을 깊게 파낸 <b>덧신 디자인</b>.','로퍼·스니커즈·보트슈즈에 양말이 안 보여요.'],photos=[I+'d_open.jpg',I+'d_side.jpg'])],
+   logo_where='네이비<br>다크그레이',
+   dark_h='매일 신는<br><em>남성</em> 코튼 덧신',dark_p=['<b>코튼 니트</b>에 <b>뒤꿈치 실리콘</b>.','무난한 네이비 · 다크그레이.'],
+   points=[('코튼 니트','부드럽고 땀 흡수.'),('실리콘 3줄','덜 벗겨져요.'),('덧신 디자인','신발 밖으로 안 보여요.'),('2가지 컬러','네이비 · 다크그레이.')],
+   colors=[('네이비','DARK BLUE',I+'d_darkblue.jpg'),('다크그레이','DARK GREY',I+'d_darkgrey.jpg')],
+   details=[[I+'x_life_all.jpg'],[I+'x_life_blue.jpg']],
+   info=[('브랜드','EVERAU® (에버어그 · 호주)'),('모델','Rogue Sock (로그 삭스)'),('브랜드 · 디자인','호주'),('제조국','중국 (OEM 생산)'),('소재','면 66.5% · 폴리에스터 28.5% · 스판덱스 5%'),('구성','양말 1켤레'),('색상','네이비 / 다크그레이'),('사이즈','FREE (EU 40~44 · 250~280mm)')],
+   size=dict(opts=['x'],note=['x']), sz=None)
+  SZTXT=['<b>FREE 사이즈</b> 한 가지예요. 발 <b>EU 40~44 (250~280mm)</b>에 맞아요.','스판 5%가 들어가 발에 맞게 늘어나요.','<b>1켤레</b> 구성이에요. 두 색 모두 원하시면 색별로 담아 주세요.']
+  SZPIN='📌 라벨 표기는 EU 40-44 예요. 250mm보다 작으면 헐렁할 수 있어요.'
 h=G.build(P)
 h=h.replace('OZWEAR® UGG · '+CODE,'EVERAU® · 에버어그').replace('호주 브랜드 <b>OZWEAR®</b>가','호주 브랜드 <b>EVERAU®</b>가')
 k='<div class="sec white"><div class="eb">SIZE GUIDE</div>'; i=h.index(k)
 if P['sz']: h=h[:i]+size_html(*P['sz'])+'</body></html>'
 else:
   SZ=('<div class="sec white"><div class="eb">SIZE GUIDE</div><h2>사이즈 안내</h2>'
-   +''.join(f'<div class="chk"><i>✓</i><span>{c}</span></div>' for c in ['<b>FREE 사이즈</b> 한 가지예요. 여성 발 <b>EU 35~40 (225~250mm)</b>에 맞아요.','스판 5%가 들어가 발에 맞게 늘어나요.','<b>1켤레</b> 구성이에요. 여러 색을 원하시면 색별로 담아 주세요.'])
-   +'<div class="pin">📌 라벨 표기는 EU 35-40 이에요. 250mm보다 크면 꽉 낄 수 있어요.</div></div>')
+   +''.join(f'<div class="chk"><i>✓</i><span>{c}</span></div>' for c in SZTXT)
+   +'<div class="pin">'+SZPIN+'</div></div>')
   h=h[:i]+SZ+'</body></html>'
 os.makedirs(W,exist_ok=True); open(W+'/full.html','w').write(h)
 if False:
