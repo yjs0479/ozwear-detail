@@ -17,4 +17,10 @@ if code=='EAA026':
     m.sq(29,'x_all.jpg'); m.dall(29,'d_all.jpg')
     lifex(3,'x_life_all.jpg',x1=0.80); lifex(5,'x_life_all2.jpg',x1=0.80); lifex(0,'x_life_blue.jpg',x1=0.80)
     for i,n in [(4,'d_grip'),(5,'d_open'),(10,'d_side'),(8,'d_knit'),(13,'d_toe')]: full(i,n+'.jpg')
+if code=='EAA025':
+    C=[('black',4,13),('white',25,35)]
+    for c,a,b in C: m.sq(a,f'o_{c}.jpg'); m.det(a,f'd_{c}.jpg'); m.sq(b,f'x_{c}2.jpg')
+    m.sq(17,'x_all.jpg'); m.dall(18,'d_all.jpg'); m.sq(19,'x_all2.jpg')
+    lifex(2,'x_life_all.jpg'); lifex(9,'x_life_all2.jpg'); lifex(1,'x_life_black.jpg')
+    for i,n in [(6,'d_cuff'),(2,'d_open'),(11,'d_side'),(7,'d_knit'),(12,'d_toe')]: full(i,n+'.jpg')
 print('ok',code)
