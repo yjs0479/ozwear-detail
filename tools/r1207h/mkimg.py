@@ -18,3 +18,8 @@ if code=='EAA008':
     m.sq(3,'x_beige2.jpg'); m.sq(24,'x_grey2.jpg'); m.sq(5,'x_beige3.jpg')
     for i,n in [(34,'d_stretch'),(39,'d_knit'),(6,'d_roll'),(90,'d_knit2'),(4,'d_flat')]: full(i,n+'.jpg')
 print('ok',code)
+if code=='EAA007':
+    m.sq(7,'o_brown.jpg'); m.det(7,'d_brown.jpg'); m.sq(10,'x_brown2.jpg'); m.sq(11,'x_brown3.jpg'); m.sq(9,'x_brown4.jpg'); m.sq(12,'x_brown5.jpg'); m.sq(30,'x_brown6.jpg')
+    m.dall(12,'d_all.jpg')
+    for i,n in [(33,'d_fleece'),(11,'d_hood'),(13,'d_side'),(36,'d_open'),(32,'d_flat')]: full(i,n+'.jpg')
+    print('ok2')

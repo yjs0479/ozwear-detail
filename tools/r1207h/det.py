@@ -43,8 +43,28 @@ if CODE=='EAA008':
    size=dict(opts=['x'],note=['x']), sz=None)
   SZTXT=['<b>FREE 사이즈</b> 한 가지예요. 길이 <b>약 58.5cm</b> · 폭 <b>약 10cm</b>(펼친 상태).','니트가 잘 늘어나 대부분 다리에 맞아요.','<b>1쌍</b> 구성이에요. 색별로 골라 담아 주세요.']
   SZPIN='📌 측정 방법에 따라 1~2cm 차이가 있을 수 있어요.'
+if CODE=='EAA007':
+  P=dict(code=CODE,en='3 IN 1 BEAR PLUSH HAT',title=['곰돌이 뽀글이 후드 모자','모자·목도리·손 포켓 일체형','포근한 3in1 겨울 방한템'],
+   mat=['폴리에스터 100% 뽀글이 플러시','곰돌이 귀 후드'],chips=['FREE (성인)','베이지브라운'],
+   tag_eb='BEAR PLUSH · 3 IN 1',tag_h=['모자·목도리·손 포켓을','하나로 포근하게'],
+   tag_p=['곰돌이 귀 후드에 긴 목도리,','양 끝에는 손을 넣는 포켓이 달려 있어요.'],
+   hero=I+'d_all.jpg',
+   materials=[dict(pill='POINT 01 · 3 IN 1',h='모자 + 목도리 + 손 포켓',p=['후드를 쓰고 <b>목도리</b>를 두르고','양 끝 <b>포켓</b>에 손을 넣어요.'],
+     cards=[('곰돌이 후드','머리와 귀를<br>따뜻하게'),('긴 목도리','목까지<br>포근하게'),('손 포켓','양 끝에<br>손 쏙')],photos=[I+'d_fleece.jpg',I+'d_side.jpg']),
+    dict(pill='POINT 02 · PLUSH',h='뽀글뽀글 플러시',p=['<b>폴리에스터 100% 뽀글이</b> 원단이라','부드럽고 가벼워요.'],photos=[I+'d_hood.jpg']),
+    dict(pill='POINT 03 · STYLING',h='자유롭게 두르는 목도리',p=['목도리를 <b>X자로 둘러</b> 쓰거나','길게 늘어뜨려 연출해 보세요.'],photos=[I+'d_open.jpg',I+'d_flat.jpg'])],
+   logo_where='부드러운<br>베이지브라운',
+   dark_h='추운 날엔<br><em>곰돌이</em> 3in1',dark_p=['<b>후드 · 목도리 · 손 포켓</b>을 하나로.','출퇴근·산책·캠핑에 든든해요.'],
+   points=[('곰돌이 귀','귀여운 후드.'),('긴 목도리','목까지 포근하게.'),('손 포켓','장갑처럼 손 쏙.'),('뽀글이 원단','가볍고 부드럽게.')],
+   colors=[('베이지브라운','BEIGE BROWN',I+'d_brown.jpg')],
+   details=[[I+'d_side.jpg'],[I+'d_hood.jpg']],
+   info=[('브랜드','UGG Australian Shepherd (에버어그 · 호주)'),('모델','3 in 1 Bear Plush Hat'),('브랜드 · 디자인','호주'),('제조국','중국 (OEM 생산)'),('소재','폴리에스터 100% (플러시)'),('구성','후드 모자 · 목도리 · 손 포켓 일체형 1개'),('색상','베이지브라운'),('사이즈','FREE (성인)')],
+   size=dict(opts=['x'],note=['x']), sz=None)
+  SZTXT=['<b>FREE 사이즈</b> 한 가지예요. 성인 기준이에요.','후드 · 목도리 · 손 포켓이 <b>한 몸</b>으로 이어져 있어요.','목도리 양 끝 포켓에 손을 넣어 장갑처럼 써요.']
+  SZPIN='📌 성인 기준 FREE 사이즈라 아이에게는 클 수 있어요.'
 h=G.build(P)
-h=h.replace('OZWEAR® UGG · '+CODE,'EVERAU® · 에버어그').replace('호주 브랜드 <b>OZWEAR®</b>가','호주 브랜드 <b>EVERAU®</b>가')
+BR=('UGG AUSTRALIAN SHEPHERD · 에버어그','UGG Australian Shepherd') if CODE=='EAA007' else ('EVERAU® · 에버어그','EVERAU®')
+h=h.replace('OZWEAR® UGG · '+CODE,BR[0]).replace('호주 브랜드 <b>OZWEAR®</b>가','호주 브랜드 <b>'+BR[1]+'</b>가')
 k='<div class="sec white"><div class="eb">SIZE GUIDE</div>'; i=h.index(k)
 if P['sz']: h=h[:i]+size_html(*P['sz'])+'</body></html>'
 else:
@@ -53,8 +73,8 @@ else:
    +'<div class="pin">'+SZPIN+'</div></div>')
   h=h[:i]+SZ+'</body></html>'
 os.makedirs(W,exist_ok=True); open(W+'/full.html','w').write(h)
-if CODE in ('EAA044','EAA008'):
-  B.BOT_HTML=B.BOT_HTML.replace('<div class="t">결 따라 브러싱</div><div class="d">스웨이드 전용 브러시로<br>한 방향으로 쓸어요.</div>','<div class="t">손세탁</div><div class="d">찬물·중성세제로<br>눌러 빨고 그늘 건조.</div>').replace('<li>천연 양털 특성상 초기에 털 빠짐이 있을 수 있어요.</li>',('<li>천연 양털 특성상 초기에 털 빠짐이 있을 수 있어요.</li>' if CODE=='EAA044' else '<li>니트 특성상 보풀이 생길 수 있어요.</li>')).replace('<li>천연 가죽 특성상 제품마다 색감과 결에 약간의 차이가 있을 수 있어요.</li>','<li>촬영 조명·모니터에 따라 실제 색감과 약간 차이가 있을 수 있어요.</li>')
+if CODE in ('EAA044','EAA008','EAA007'):
+  B.BOT_HTML=B.BOT_HTML.replace('<div class="t">결 따라 브러싱</div><div class="d">스웨이드 전용 브러시로<br>한 방향으로 쓸어요.</div>','<div class="t">손세탁</div><div class="d">찬물·중성세제로<br>눌러 빨고 그늘 건조.</div>').replace('<li>천연 양털 특성상 초기에 털 빠짐이 있을 수 있어요.</li>',('<li>천연 양털 특성상 초기에 털 빠짐이 있을 수 있어요.</li>' if CODE=='EAA044' else '<li>플러시 원단 특성상 초기에 잔털이 빠질 수 있어요.</li>' if CODE=='EAA007' else '<li>니트 특성상 보풀이 생길 수 있어요.</li>')).replace('<li>천연 가죽 특성상 제품마다 색감과 결에 약간의 차이가 있을 수 있어요.</li>','<li>촬영 조명·모니터에 따라 실제 색감과 약간 차이가 있을 수 있어요.</li>')
 elif False:
   B.BOT_HTML=B.BOT_HTML.replace('<li>천연 양털 특성상 초기에 털 빠짐이 있을 수 있어요.</li>','<li>가죽 특성상 물에 젖으면 얼룩이 생길 수 있어요.</li>')
 else:
