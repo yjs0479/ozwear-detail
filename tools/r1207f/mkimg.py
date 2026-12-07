@@ -1,0 +1,14 @@
+import sys; sys.path.insert(0,'/home/claude/ozwear-detail/tools/r1206j'); from common import *
+code=sys.argv[1]; m=M(code)
+def lifex(i,out,x0=0.0,x1=1.0,t=0.11,b=0.90):
+    im=Image.open(m.D+code+'_F/'+m.F[i]).convert('RGB'); w,h=im.size; im=im.crop((int(w*x0),int(h*t),int(w*x1),int(h*b)))
+    w,h=im.size; s=min(w,h); im=im.crop(((w-s)//2,(h-s)//2,(w-s)//2+s,(h-s)//2+s)).resize((1000,1000),Image.LANCZOS); im.save(m.O+out,quality=92)
+def full(i,out,width=1200):
+    im=Image.open(m.D+code+'_W/'+m.W[i]).convert('RGB'); im.thumbnail((width,width)); im.save(m.O+out,quality=92)
+if code=='EAA022':
+    C=[('grey',2,3),('lightblue',12,13),('mint',22,23),('cream',32,33),('pink',42,43)]
+    for c,a,b in C: m.sq(a,f'o_{c}.jpg'); m.det(a,f'd_{c}.jpg'); m.sq(b,f'x_{c}2.jpg')
+    m.sq(0,'x_all.jpg'); m.dall(0,'d_all.jpg'); m.sq(44,'x_pink3.jpg')
+    lifex(9,'x_life_all.jpg'); lifex(4,'x_life_all2.jpg',x0=0.10); lifex(13,'x_life_mint.jpg',x0=0.12,t=0.13)
+    for i,n in [(45,'d_grip'),(46,'d_open'),(48,'d_toe'),(49,'d_knit'),(50,'d_side')]: full(i,n+'.jpg')
+print('ok',code)
